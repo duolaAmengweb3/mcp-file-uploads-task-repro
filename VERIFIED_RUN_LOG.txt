@@ -1,0 +1,28 @@
+=== SEP-3635 / experimental-ext-file-uploads#25 Repro Run ===
+UTC: 2026-12-29T06:15:05Z
+UV_OFFLINE: 1
+Env: python=3.12.12 mcp=2.4.1 mcp-types=2.4.1 pydantic=2.14.4
+
+test_01_sdk_tasks_schema_compat (test_repro.FileUploadsTasksInteropTests.test_01_sdk_tasks_schema_compat)
+Separate checks: valid 2026-07-28 task vs legacy 2025-11-25 mcp==2.4.1 types. ... ok
+test_02_task_completed_download_e2e (test_repro.FileUploadsTasksInteropTests.test_02_task_completed_download_e2e)
+PR #25 + #22 simulated RPC E2E: target appears on completed task.result._meta and is stripped before model. ... ok
+test_03_missing_download_capability_32021 (test_repro.FileUploadsTasksInteropTests.test_03_missing_download_capability_32021)
+Missing download capability returns -32021 before tool runs. ... ok
+test_04_task_retention_vs_target_expiry (test_repro.FileUploadsTasksInteropTests.test_04_task_retention_vs_target_expiry)
+With controlled clock: expiresAt minted at completion (+5s); test valid fetch (+3s) and expired (+6s) inside ttlMs (60s). ... ok
+test_05_gateway_relay_nested_task_and_claim_check_url (test_repro.FileUploadsTasksInteropTests.test_05_gateway_relay_nested_task_and_claim_check_url)
+Simplified local naive gateway skips task.result._meta; task-aware loopback HTTP relay rewrites it. ... ok
+test_06_target_validation_subset_and_red_lines (test_repro.FileUploadsTasksInteropTests.test_06_target_validation_subset_and_red_lines)
+Selected download target checks, no-redirect (302), 401/403 failure, safe basename (no form uploads). ... ok
+test_07_content_encoding_vs_size_abort_and_digest (test_repro.FileUploadsTasksInteropTests.test_07_content_encoding_vs_size_abort_and_digest)
+Gzip Content-Encoding verifies decoded size/digest; overflow aborts mid-stream; bad digest discards. ... ok
+test_08_parallel_range_206_download_and_retry (test_repro.FileUploadsTasksInteropTests.test_08_parallel_range_206_download_and_retry)
+Parallel RFC 9110 Range 206 DOWNLOAD chunks (separate from #18 chunked uploads). ... ok
+test_09_strict_numeric_bool_and_fallback_hygiene (test_repro.FileUploadsTasksInteropTests.test_09_strict_numeric_bool_and_fallback_hygiene)
+Boolean-vs-integer size validation (Python bool is int trap) and non-ext client fallback. ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 6.695s
+
+OK

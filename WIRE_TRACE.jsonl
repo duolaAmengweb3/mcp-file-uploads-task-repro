@@ -1,0 +1,9 @@
+{"test":"test_01_sdk_tasks_schema_compat","mcpSdkVersion":"2.4.1","mcpTypesVersion":"2.4.1","pydanticVersion":"2.14.4","valid2026RejectedByLegacyMissingField":"ttl","mixedLegacyDroppedResultField":true,"getTaskPayloadResultDroppedContent":true,"callToolResultPreservedDownloadsMeta":true,"inputRequestsNullAccepted":true}
+{"test":"test_02_task_completed_download_e2e","payloadBytes":65536,"completedTaskFrameBytes":632,"transport":"loopback-http","http":[{"method":"GET","path":"/downloads/task-1.csv","status":200,"contentEncoding":"identity","wireBytes":65536,"decodedBytes":65536}],"modelResultHasExtMeta":false}
+{"test":"test_03_missing_download_capability_32021","errorCode":-32021,"toolExecutions":0}
+{"test":"test_04_task_retention_vs_target_expiry","ttlMs":60000,"completedAtOffsetSec":10,"expiresAtOffsetFromCompletionSec":5,"unexpiredFetchOffsetSec":13,"unexpiredFetchSucceeded":true,"expiredPollOffsetSec":16,"totalHttpGets":1,"toolExecutions":1}
+{"test":"test_05_gateway_relay_nested_task_and_claim_check_url","payloadBytes":68000,"gatewayFrameBytes":625,"relayScheme":"http-loopback","naiveGatewaySkippedNestedInclude":true,"taskAwareShortenedExpiresSec":30,"upstreamExpiresSec":300,"mcpSchemeClaimCheckRejectedAsDownloadTargetUrl":"disallowed url scheme/host: mcp://claim-check"}
+{"test":"test_06_target_validation_subset_and_red_lines","rejectedTargetCases":9,"redirectFollowed":false,"noOverwriteEnforced":true}
+{"test":"test_07_content_encoding_vs_size_abort_and_digest","gzipWireBytes":52,"gzipDecodedBytes":16384,"overflowAbortedNoFileWritten":true,"sameSizeTamperCaughtByDigest":true}
+{"test":"test_08_parallel_range_206_download_and_retry","chunks":4,"transient503Retried":true,"httpRequests":5,"corruptContentRangeRejected":true}
+{"test":"test_09_strict_numeric_bool_and_fallback_hygiene","boolRejectedAsSize":true,"urlAbsentFromContent":true,"fallbackContentPreserved":true}
